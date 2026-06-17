@@ -20,7 +20,7 @@ wetland_project/
 └── notebooks/
     ├── dataset.py          # PyTorch custom Dataset class for loading RGB TIFF images and binary masks
 	│ 
-    ├── preparation.ipynb   # - Preprocessing notebook:
+    ├── preparation.ipynb   # Preprocessing notebook:
     │                       # - Converts JPG image-mask pairs to TIFF format
     │                       # - Resizes paired TIFF images and masks to 256 × 256 pixels
     │                       # - Skips conversion/resizing if output TIFF folders already contain files
@@ -39,16 +39,22 @@ wetland_project/
 ## Usage
 
 - Download the Dataset: Download the public Kaggle dataset:
+
 Satellite Images of Water Bodies
+
 https://www.kaggle.com/datasets/franciscoescobar/satellite-images-of-water-bodies
+
 The large image and mask files are not stored in this repository.
 - Place the Original Files: Place the original downloaded image files in: data/images/
 - Place the corresponding original mask files in: data/masks/
-For this project, the preprocessing workflow was applied to the sequential filename range water_body_1 to water_body_1000. The files should keep their original matching names so that each image has a corresponding mask.
+- For this project, the preprocessing workflow was applied to the sequential filename range water_body_1 to water_body_1000. The files should keep their original matching names so that each image has a corresponding mask.
 - Run Data Preparation: Use: notebooks/preparation.ipynb
+
 This notebook converts the original image-mask pairs to TIFF format and resizes them to 256 × 256 pixels. It also checks whether converted or resized TIFF files already exist before rerunning preprocessing steps.
 - Run Training and Evaluation: Use: notebooks/main_code.ipynb
-This notebook splits the prepared dataset, trains the U-Net model, evaluates it on the test set, and generates output figures and CSV result files.ataset Loading: dataset.py defines the custom PyTorch dataset loader for paired RGB TIFF images and binary reference masks.
+
+This notebook splits the prepared dataset, trains the U-Net model, evaluates it on the test set, and generates output figures and CSV result files.
+- dataset Loading: dataset.py defines the custom PyTorch dataset loader for paired RGB TIFF images and binary reference masks.
 
 ## Dependencies
 
