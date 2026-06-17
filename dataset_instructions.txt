@@ -1,0 +1,57 @@
+
+Dataset Download and Preparation Instructions
+Last edit 13/6/2026
+Yasir Riyadh KTH 2026
+---------------------------------------------
+
+Dataset source: Satellite Images of Water Bodies, Kaggle dataset by Francisco Escobar
+https://www.kaggle.com/datasets/franciscoescobar/satellite-images-of-water-bodies
+
+How to prepare the dataset locally
+----------------------------------
+- Download the dataset manually from Kaggle.
+- Extract the downloaded ZIP file.
+- Inside the extracted dataset, locate the two folders: images and masks
+- Copy all image files into: data/images/
+- Copy all mask files into: data/masks/
+
+The expected folder structure should be:
+data/
+images/
+water_body_1.jpg
+water_body_2.jpg
+...
+masks/
+water_body_1.jpg
+water_body_2.jpg
+...
+
+notes:
+The full Kaggle dataset contains 2,841 image files and 2,841 corresponding mask files.
+The filenames are not continuous. The filenames range from water_body_1.jpg to water_body_8960.jpg, but many numbers are missing.
+The experiment reported in this project used the sequential filename range water_body_1 to water_body_1000.
+Within that selected range, 413 matched and processable image–mask pairs were available and retained after preprocessing checks.
+
+Running preprocessing:
+----------------------
+run: preparation.ipynb
+The preprocessing script converts the matched JPG image–mask pairs to TIFF format and resizes them to 256 × 256 pixels.
+
+The generated folders are:
+data/images_tif/
+data/masks_tif/
+data/images_resized/
+data/masks_resized/
+
+Running the main workflow:
+--------------------------
+run: main_code.ipynb
+This notebook performs:
+dataset splitting
+data loading
+U-Net model training
+prediction generation
+metric calculation
+confusion matrix and ROC/AUC analysis
+output figure generation
+
